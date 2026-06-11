@@ -56,7 +56,7 @@ const AgregarCategoria = () => {
       />
       <input
         type="button"
-        value={agregando ? "Agregando..." : "Agregar"}
+        value={agregando ? "Agregando..." : "Agregar categoria"}
         onClick={handlerClick}
         disabled={agregando || !title.trim()}
       />

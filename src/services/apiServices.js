@@ -178,3 +178,23 @@ export const eliminarCategoriaApi = async (id, signal) => {
     );
     return response.data;
 };
+
+// Imagenes Api
+export const getImageSignature = async (signal) => {
+    const response = await api.get("/cloudinary/signature", {
+        signal,
+    });
+    return response?.data;
+};
+
+export const eliminarImagenApi = async (id, signal) => {
+    const response = await api.delete(
+        `/cloudinary/destroy`, 
+        {
+            data: { publicId : id },
+            signal,
+        }
+    );
+    return response.data;
+};
+

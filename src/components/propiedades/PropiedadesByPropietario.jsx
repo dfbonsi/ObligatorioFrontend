@@ -10,10 +10,11 @@ import { editarPropiedadApi, eliminarPropiedadApi } from "../../services/apiServ
 const Propiedades = () => {
   const dispatch = useDispatch();
 
- const usuario = useSelector((state) => state.usuarioSlice);
- const propiedades = useSelector((state) => state.propiedadesSlice);
- const categorias = useSelector((state) => state.categoriasSlice);
+  const usuario = useSelector((state) => state.usuarioSlice);
+  const propiedades = useSelector((state) => state.propiedadesSlice);
+  const categorias = useSelector((state) => state.categoriasSlice);
 
+  const [categoriaSeleccionada, setCategoriaSeleccionada] = useState("");
   const [idEditando, setIdEditando] = useState(null);
   const [textoFiltro, setTextoFiltro] = useState("");
   const [tituloEditado, setTituloEditado] = useState("");
@@ -24,7 +25,10 @@ const Propiedades = () => {
   const [cityEditado, setCityEditado] = useState("");
   const [zoneEditado, setZoneEditado] = useState("");
   const [addressEditado, setAddressEditado] = useState("");
-  
+  const [imagen, setImagen] = useState(null);
+  const [subirImagenKey, setSubirImagenKey] = useState(0);
+  const [subiendoImagen, setSubiendoImagen] = useState(false);
+
   const propiedadesFiltradas = useMemo(() => {
     const propiedadesByPropietario = propiedades?.filter((propiedad) => propiedad?.userId?.email === usuario.email);
     const filtro = textoFiltro.trim().toLowerCase();
@@ -32,12 +36,12 @@ const Propiedades = () => {
     return propiedadesByPropietario.filter((propiedad) =>
       [
         propiedad.title,
-        propiedad.description,
-        propiedad.location.city
+        propiedad?.location.zone,
+        propiedad?.categoryId?.categoryName
         ].some((valor) =>
         String(valor ?? "")
           .toLowerCase()
-          .includes(filtro)
+          .includes(filtro.toLowerCase())
       )
     );
   }, [propiedades, textoFiltro]);
@@ -45,13 +49,15 @@ const Propiedades = () => {
   const empezarEdicion = (row) => {
     setIdEditando(row.id);
     setTituloEditado(row.title);
-    setDescripcionEditado(row.title);
+    setDescripcionEditado(row.description);
     setRoomsEditado(row.rooms);
     setBathroomsEditado(row?.bathrooms);
     setPrice_by_nightEditado(row.price_by_night);
     setCityEditado(row?.location.city);
     setZoneEditado(row?.location.zone);
     setAddressEditado(row?.location.address);
+    setCategoriaSeleccionada(row.categoryId?.id);
+    setImagen(row?.imagen)
   };
 
   const guardarEdicion = async (row) => {
@@ -65,12 +71,21 @@ const Propiedades = () => {
         city : cityEditado,
         zone : zoneEditado,
         address : addressEditado
-      }
+      },
+      categoryId : categoriaSeleccionada
     };
+
+    if (imagen) {
+      propiedadEditada.imageUrl = imagen.imageUrl;
+      propiedadEditada.imagePublicId = imagen.imagePublicId;
+    }
 
     try {
       await editarPropiedadApi(row.id, propiedadEditada);
-      dispatch(editarPropiedadRedux({ id: row.id, ...propiedadEditada }));
+      const categoria = categorias.find(
+        (c) => c.id === propiedadEditada?.categoryId
+      );
+      dispatch(editarPropiedadRedux({ id: row.id, ...propiedadEditada, categoryId : categoria }));
 
       setIdEditando(null);
       setTituloEditado("");
@@ -81,6 +96,9 @@ const Propiedades = () => {
       setCityEditado("");
       setZoneEditado("");
       setAddressEditado("");
+      setCategoriaSeleccionada("");
+      setImagen(null);
+      setSubirImagenKey((key) => key + 1);
     } catch (error) {
       console.error("Error al editar propiedad:", error);
       toast.error(
@@ -121,9 +139,17 @@ const Propiedades = () => {
     setZoneEditado,
     addressEditado,
     setAddressEditado,
+    categorias,
+    categoriaSeleccionada,
+    setCategoriaSeleccionada,
     empezarEdicion,
     guardarEdicion,
-    eliminar
+    eliminar,
+    imagen,
+    setImagen,
+    subirImagenKey,
+    subiendoImagen, 
+    setSubiendoImagen
   });
 
   return (
@@ -134,7 +160,7 @@ const Propiedades = () => {
       />
 
       <DataTable
-        title="Propiedades"
+        title="Mis propiedades"
         columns={columnas}
         data={propiedadesFiltradas}
         pagination

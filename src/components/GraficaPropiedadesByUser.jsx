@@ -27,7 +27,7 @@ const GraficaTarjetaEstado = ({ nombreGrafica }) => {
         etiquetas={listaUserEmail}
         datos={listaCantidadPropiedades}
         nombreGrafica={nombreGrafica}
-        nombreDatos={"Usuarios"}
+        nombreDatos={"Propiedades"}
       ></Grafica>
     </>
   );

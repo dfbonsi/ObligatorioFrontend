@@ -33,6 +33,14 @@ const Grafica = ({ etiquetas, datos, nombreGrafica, nombreDatos }) => {
                 text: `${nombreGrafica ? nombreGrafica : "Grafica"}`,
             },
         },
+        scales: {
+            y: {
+                beginAtZero: true,
+                ticks: {
+                    stepSize: 1
+                },
+            },
+        },
     };
 
     const data = {

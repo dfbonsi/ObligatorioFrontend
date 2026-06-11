@@ -9,8 +9,8 @@ import { useDispatch } from "react-redux";
 const Register = () => {
  const dispatch = useDispatch();
  const navigate = useNavigate();
- const [deshabilitarSubmit, setDeshabilitarSubmit] = useState(true);
  const [password, setPassword] = useState("");
+ const [repeatPassword, setRepeatPassword] = useState("");
  const [roles, setRoles] = useState([]);
  const [rolSeleccionado, setRolSeleccionado] = useState("user");
  const firstNameRef = useRef();
@@ -28,7 +28,6 @@ const Register = () => {
  const handleChange = (e) => {
     const texto = e.target.value;
     setPassword(texto);
-    setDeshabilitarSubmit(texto.length == 0);
   };
   
   const handleSubmit = async (e) => {
@@ -105,15 +104,33 @@ const Register = () => {
           <Form.Control
             type="password"
             required
+            minLength={3}
             maxLength={20}
             placeholder="Password"
             value={password}
             onChange={handleChange}
           />
         </Form.Group>
-        <Form.Group className="mb-3" controlId="formBasicRol">
+        <Form.Group className="mb-3">
+          <Form.Label>Repetir contraseña</Form.Label>
+          <Form.Control
+            type="password"
+            value={repeatPassword}
+            onChange={(e) => setRepeatPassword(e.target.value)}
+          />
+          {repeatPassword && password !== repeatPassword && (
+            <Form.Text className="text-danger" style={{
+              fontWeight: "bold",
+              fontSize: "1.0rem",
+            }}>
+              Las contraseñas no coinciden.
+            </Form.Text>
+          )}
+        </Form.Group>
+        <Form.Group className="mb-3 d-flex justify-content-center gap-4" controlId="formBasicRol">
           {roles.map(role => (
             <Form.Check
+              className="radio-grande"
               key={role}
               type="radio"
               name="role"
@@ -125,7 +142,7 @@ const Register = () => {
           ))}
         </Form.Group>
 
-        <Button variant="primary" type="submit" disabled={deshabilitarSubmit}>
+        <Button variant="primary" type="submit" disabled={!password.trim() || !repeatPassword.trim() || password !== repeatPassword}>
           Submit
         </Button>
       </Form>

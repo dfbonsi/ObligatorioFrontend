@@ -18,12 +18,12 @@ const Propiedades = () => {
     return propiedades.filter((propiedad) =>
      [
         propiedad.title,
-        propiedad.description,
-        propiedad.location.city
+        propiedad?.location.zone,
+        propiedad?.categoryId?.categoryName
         ].some((valor) =>
         String(valor ?? "")
           .toLowerCase()
-          .includes(filtro)
+          .includes(filtro.toLowerCase())
       )
     );
   }, [propiedades, textoFiltro]);

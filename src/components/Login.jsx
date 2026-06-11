@@ -7,24 +7,15 @@ import { useNavigate } from "react-router-dom";
 
 
 const Login = () => {
-  const [deshabilitarSubmit, setDeshabilitarSubmit] = useState(false);
   const navigate = useNavigate();
-  const emailRef = useRef();
-  const [password, setPassword] = useState("lisa");
-
-  const handleChange = (e) => {
-    const texto = e.target.value;
-    setPassword(texto);
-    setDeshabilitarSubmit(texto.length == 0);
-  };
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
 
   const handleSubmit = async (e) => {
     e.preventDefault();
 
-    const Email = emailRef.current.value;
-
     try {
-      const tokenObject = await LoginApi(Email, password);
+      const tokenObject = await LoginApi(email, password);
       
       if (tokenObject) {
         const tokenString = tokenObject.token;
@@ -56,7 +47,8 @@ const Login = () => {
             type="email"
             required
             placeholder="Ingrese email"
-            ref={emailRef}
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
           />
         </Form.Group>
 
@@ -69,11 +61,11 @@ const Login = () => {
             maxLength={20}
             placeholder="Password"
             value={password}
-            onChange={handleChange}
+            onChange={(e) => setPassword(e.target.value)}
           />
         </Form.Group>
 
-        <Button variant="primary" type="submit" disabled={deshabilitarSubmit}>
+        <Button variant="primary" type="submit" disabled={!email.trim() || !password.trim()}>
           Submit
         </Button>
       </Form>

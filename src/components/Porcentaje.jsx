@@ -10,7 +10,10 @@ const Porcentaje = () => {
 
   if (usuario.plan === "premium") {
     return (
-      <div>
+      <div  style={{
+        fontWeight: "bold",
+        fontSize: "1.2rem",
+      }}>
         Propiedades almacenadas: {cantidadPropiedades}
       </div>
     );
@@ -21,7 +24,10 @@ const Porcentaje = () => {
   );
 
   return (
-    <div>
+    <div  style={{
+      fontWeight: "bold",
+      fontSize: "1.2rem",
+    }}>
       Uso de la aplicación: {porcentaje}% ({cantidadPropiedades}/4)
     </div>
   );

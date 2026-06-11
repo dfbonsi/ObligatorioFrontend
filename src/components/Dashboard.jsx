@@ -81,8 +81,8 @@ const [loading, setLoading] = useState(true);
 
     return (
         <div>
-        <h1>Dashboard</h1>
-        <nav>
+        <h1>Alquiler y venta de casas</h1>
+        <nav className="d-flex justify-content-end align-items-center gap-2 me-4">
             <Link to="/login">Ir a Login</Link>
             <button
             onClick={() => {

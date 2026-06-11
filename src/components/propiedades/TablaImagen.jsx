@@ -4,12 +4,18 @@ const TablaImagen = ({ row }) => {
   }
 
   return (
-    <img
-      src={row.imageUrl}
-      alt={`Imagen de ${row.title}`}
-      className="tabla-imagen-tarea"
-    />
+    <div style={{ marginTop: "16px" }}>
+      <img
+        src={row.imageUrl}
+        alt={`Imagen de ${row.title}`}
+        className="tabla-imagen-tarea img-fluid"
+        style={{ width: "200px", borderRadius: "8px"}}
+      />
+    </div>
   );
 };
 
 export default TablaImagen;
+
+
+       

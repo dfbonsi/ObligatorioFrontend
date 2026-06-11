@@ -1,8 +1,8 @@
 import { useId, useState, useRef } from "react";
 import { useDispatch, useSelector } from "react-redux";
-import Form from "react-bootstrap/Form";
+import {Form, Row, Col} from "react-bootstrap";
 import Button from "react-bootstrap/Button";
-//import SubirImagen from "./SubirImagen.jsx";
+import SubirImagen from "../SubirImagen.jsx";
 import { agregarPropiedadApi, generarDescripcionIaApi} from "../../services/apiServices.js";
 import { agregarPropiedadRedux } from "../../redux/features/propiedadesSlice.js";
 import { toast } from "react-toastify";
@@ -11,7 +11,7 @@ const AgregarPropiedad = () => {
   const dispatch = useDispatch();
   const categorias = useSelector((state) => state.categoriasSlice);
   const usuario = useSelector((state) => state.usuarioSlice);
-
+  const [subiendoImagen, setSubiendoImagen] = useState(false);
   const [agregando, setAgregando] = useState(false);
    
   //campos para agregar propiedades
@@ -24,8 +24,8 @@ const AgregarPropiedad = () => {
   const city = useRef();
   const zone = useRef();
   const address = useRef();
-  //const [imagen, setImagen] = useState(null);
-  //const [subirImagenKey, setSubirImagenKey] = useState(0);
+  const [imagen, setImagen] = useState(null);
+  const [subirImagenKey, setSubirImagenKey] = useState(0);
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -45,11 +45,11 @@ const AgregarPropiedad = () => {
         categoryId : categoriaSeleccionada
       };
 
-      // Solo agrega las propiedades si existe imagen
-      /* if (imagen) {
-        tarea.imageUrl = imagen.imageUrl;
-        tarea.imagePublicId = imagen.imagePublicId;
-      } */
+      // Solo agrega a las propiedades si existe imagen
+      if (imagen) {
+        propiedad.imageUrl = imagen.imageUrl;
+        propiedad.imagePublicId = imagen.imagePublicId;
+      }
 
       const nuevaPropiedad = await agregarPropiedadApi(propiedad);
       const categoria = categorias.find(
@@ -71,8 +71,8 @@ const AgregarPropiedad = () => {
       city.current.value = ""; 
       zone.current.value = "";
       address.current.value = "";
-      //setImagen(null);
-      //setSubirImagenKey((key) => key + 1);
+      setImagen(null);
+      setSubirImagenKey((key) => key + 1);
     } catch (error) {
       toast.error(
         "Hubo un error al agregar la Propiedad. Por favor, intenta nuevamente." +
@@ -113,105 +113,128 @@ const AgregarPropiedad = () => {
   return (
     <div className="agregar">
      <Form onSubmit={handleSubmit}>
-        <Form.Group className="mb-3">
-          <Form.Label>Titulo:</Form.Label>
-          <Form.Control
-            type="text"
-            required
-            minLength={3}
-            maxLength={100}
-            placeholder="Ingrese titulo"
-            ref={title}
-          />
+        <Form.Group as={Row} className="mb-3">
+          <Form.Label column sm={2}>Titulo:</Form.Label>
+          <Col sm={10}>
+            <Form.Control
+              type="text"
+              required
+              minLength={3}
+              maxLength={100}
+              placeholder="Ingrese titulo"
+              ref={title}
+            />
+          </Col>
         </Form.Group>
-        <Form.Group className="mb-3" >
-          <Form.Label>Descripcion:</Form.Label>
-          <Form.Control
-            as="textarea"
-            rows={4}
-            required
-            minLength={10}
-            maxLength={500}
-            placeholder="Ingrese descripcion"
-            value={description}
-            onChange={handlerChange}
-            
-          />
-          <Button onClick={handleOnClickDescriptionIA}>Generar descripcion</Button>
+        <Form.Group as={Row} className="mb-3" >
+          <Form.Label column sm={2}>Descripcion:</Form.Label>
+          <Col sm={10}>
+            <Form.Control
+              as="textarea"
+              rows={4}
+              required
+              minLength={10}
+              maxLength={500}
+              placeholder="Ingrese descripcion"
+              value={description}
+              onChange={handlerChange}
+            />
+            <Button onClick={handleOnClickDescriptionIA}>Generar descripcion con IA</Button>
+          </Col>
         </Form.Group>
-        <Form.Group className="mb-3" >
-          <Form.Label>Habitaciones:</Form.Label>
-          <Form.Control
-            type="number"
-            required
-            placeholder="Ingrese cantidad de habitaciones"
-            ref={rooms}
-          />
+        <Form.Group as={Row} className="mb-3" >
+          <Form.Label column sm={2}>Habitaciones:</Form.Label>
+          <Col sm={10}>
+            <Form.Control
+              type="number"
+              required
+              placeholder="Ingrese cantidad de habitaciones"
+              ref={rooms}
+            />
+          </Col>
         </Form.Group>
-        <Form.Group className="mb-3" >
-          <Form.Label>Baños:</Form.Label>
-          <Form.Control
-            type="number"
-            required
-            placeholder="Ingrese cantidad de baños"
-            ref={bathrooms}
-          />
+        <Form.Group as={Row} className="mb-3" >
+          <Form.Label column sm={2}>Baños:</Form.Label>
+          <Col sm={10}>
+            <Form.Control
+              type="number"
+              required
+              placeholder="Ingrese cantidad de baños"
+              ref={bathrooms}
+            />
+          </Col>
         </Form.Group>
-        <Form.Group className="mb-3" >
-          <Form.Label>Precio por noche:</Form.Label>
-          <Form.Control
-            type="number"
-            required
-            placeholder="Ingrese precio por noche"
-            ref={price_by_night}
-          />
+        <Form.Group as={Row} className="mb-3" >
+          <Form.Label column sm={2}>Precio por noche:</Form.Label>
+          <Col sm={10}>
+            <Form.Control
+              type="number"
+              required
+              placeholder="Ingrese precio por noche"
+              ref={price_by_night}
+            />
+          </Col>
         </Form.Group>
-        <Form.Group className="mb-3" >
-          <Form.Label>Ciudad:</Form.Label>
-          <Form.Control
-            type="text"
-            required
-            placeholder="Ingrese ciudad"
-            ref={city}
-          />
+        <Form.Group as={Row} className="mb-3" >
+          <Form.Label column sm={2}>Ciudad:</Form.Label>
+          <Col sm={10}>
+            <Form.Control
+              type="text"
+              required
+              placeholder="Ingrese ciudad"
+              ref={city}
+            />
+          </Col>
         </Form.Group>
-        <Form.Group className="mb-3" >
-          <Form.Label>Zona:</Form.Label>
-          <Form.Control
-            type="text"
-            required
-            placeholder="Ingrese barrio"
-            ref={zone}
-          />
+        <Form.Group as={Row} className="mb-3" >
+          <Form.Label column sm={2}>Zona:</Form.Label>
+          <Col sm={10}>
+            <Form.Control
+              type="text"
+              required
+              placeholder="Ingrese barrio"
+              ref={zone}
+            />
+          </Col>
         </Form.Group>
-        <Form.Group className="mb-3" >
-          <Form.Label>Direccion:</Form.Label>
-          <Form.Control
-            type="text"
-            required
-            placeholder="Ingrese direccion"
-            ref={address}
-          />
+        <Form.Group as={Row} className="mb-3" >
+          <Form.Label column sm={2}>Direccion:</Form.Label>
+          <Col sm={10}>
+            <Form.Control
+              type="text"
+              required
+              placeholder="Ingrese direccion"
+              ref={address}
+            />
+          </Col>
         </Form.Group>
-         <Form.Group className="mb-3" >
-          <Form.Label>Category:</Form.Label>
-          <Form.Select 
-            required 
-            value={categoriaSeleccionada}
-            onChange={(e) => setCategoriaSeleccionada(e.target.value)}>
-            {categorias.map((categoria) => (
-              <option key={categoria.id} value={categoria.id}>
-                {categoria.categoryName}
-              </option>
-            ))}
-          </Form.Select>
+         <Form.Group as={Row} className="mb-3" >
+          <Form.Label column sm={2}>Category:</Form.Label>
+          <Col sm={10}>
+            <Form.Select 
+              required 
+              value={categoriaSeleccionada}
+              onChange={(e) => setCategoriaSeleccionada(e.target.value)}>
+              {categorias.map((categoria) => (
+                <option key={categoria.id} value={categoria.id}>
+                  {categoria.categoryName}
+                </option>
+              ))}
+            </Form.Select>
+          </Col>
         </Form.Group>
-       
-        <Button variant="primary" type="submit" disabled={agregando}>
+        <Form.Group as={Row} className="mb-3" >
+          <Col sm={10}>
+            <SubirImagen 
+              key={subirImagenKey}  
+              onImageUploaded={setImagen}
+              setSubiendoImagen={setSubiendoImagen} />
+          </Col>
+        </Form.Group>
+        <Button variant="primary" type="submit" disabled={agregando || subiendoImagen}>
           Agregar Propiedad
         </Button>
       </Form>
-      {/* <SubirImagen key={subirImagenKey} onImageUploaded={setImagen} /> */}
     </div>
     
   );
