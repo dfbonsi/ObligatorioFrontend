@@ -37,12 +37,12 @@ const UpgradeUserPlan = () => {
     return (
         <div >
             {usuario.plan === "plus" ? (
-                <button onClick={onSubmit}> Haz click aqui para mejorar tu plan!</button>
+                <button onClick={onSubmit}> Haz click aqui para mejorar tu plan</button>
             ) : (
                 <p style={{
                 fontWeight: "bold",
                 fontSize: "1.2rem",
-                }}>Plan premium ya adquirido</p>
+                }}>Plan premium adquirido</p>
             )}
         </div>
     );
